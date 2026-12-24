@@ -20,6 +20,8 @@ YouTube turns most cloud machines away with this message, and Colab and Kaggle r
 the sites still give free. For the rest, paste a key in the second cell: those videos then come through
 [Suprsonic's video download API](https://suprsonic.ai/apis/video-download?utm_source=video-downloader-colab&utm_medium=readme).
 
+Whether one of yt-dlp's usual fixes helps on a cloud machine is [tested every Monday](https://github.com/founden-bot/yt-dlp-fixes-tested).
+
 | | |
 |---|---|
 | A video its site gives to the notebook | nothing, the key is not used |

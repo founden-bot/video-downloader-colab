@@ -1,0 +1,24 @@
+name: The notebook on a cloud machine
+
+# Runs every cell as a person would, on the Python version Colab has, on a machine sites treat as they treat Colab's.
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -q pytest nbclient nbformat ipykernel ipywidgets
+      - run: python -m pytest -s tests
+        env:
+          SUPRSONIC_API_KEY: ${{ secrets.SUPRSONIC_API_KEY }}

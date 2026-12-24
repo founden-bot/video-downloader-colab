@@ -4,7 +4,7 @@ import json
 import os
 
 REPOSITORY = "founden-bot/video-downloader-colab"
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 INTRO = f"""# Video downloader
 
@@ -59,16 +59,18 @@ def saved_key():
 
 
 def download():
+    """Whether some of them are still missing."""
     wanted = [text for text in (links.strip(), file_with_links.strip()) if text]
-    cli.main([*wanted, "-o", folder, "-f", format, "-q", quality, "-n", str(most_videos)],
-             via="video-downloader-colab/{VERSION}",
-             with_key="Then run the next cell and paste the key. It goes on with these.")
+    return cli.main([*wanted, "-o", folder, "-f", format, "-q", quality, "-n", str(most_videos)],
+                    via="video-downloader-colab/{VERSION}",
+                    with_key="Then run the next cell and paste the key. It goes on with these.")
 
 
 if not os.environ.get("SUPRSONIC_API_KEY"):
     os.environ["SUPRSONIC_API_KEY"] = saved_key() or ""
+missing = False
 if links.strip() or file_with_links.strip():
-    download()
+    missing = download()
 else:
     print("Put a link in the first field, then run this cell again.")'''
 
@@ -78,8 +80,11 @@ KEY = '''#@title 2. The videos YouTube refused: paste a key { display-mode: "for
 #@markdown keep it, save it as `SUPRSONIC_API_KEY` in the notebook's secrets.
 
 from getpass import getpass
-os.environ["SUPRSONIC_API_KEY"] = getpass("Key: ").strip()
-download()'''
+if not missing:
+    print("Nothing is missing, so no key is needed.")
+elif key := getpass("Key (or only Enter, to go on without one): ").strip():
+    os.environ["SUPRSONIC_API_KEY"] = key
+    missing = download()'''
 
 SAVE = '''#@title 3. Save to your computer { display-mode: "form" }
 import shutil

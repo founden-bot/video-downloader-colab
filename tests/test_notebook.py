@@ -40,3 +40,15 @@ def test_it_downloads_and_packs(tmp_path, monkeypatch):
     assert key not in "".join(said) or not key
     assert "video_downloader" not in said[-1] and os.path.exists(tmp_path / "videos.zip")
     assert "report.csv" in os.listdir(tmp_path / "videos") and len(os.listdir(tmp_path / "videos")) > 1
+
+
+def test_run_all_asks_for_a_key_only_when_something_is_missing(tmp_path):
+    book = nbformat.read(NOTEBOOK, 4)
+    first, second, _ = (cell for cell in book.cells if cell.cell_type == "code")
+    asked = "getpass = lambda words: print('ASKED') or ''"
+    for missing, said in ((False, "no key is needed"), (True, "ASKED")):
+        second.source = second.source.replace("from getpass import getpass", asked)
+        first.source = f"import os\nmissing = {missing}\ndef download(): raise SystemExit('asked again without a key')"
+        book.cells = [first, second]
+        NotebookClient(book, timeout=60, resources={"metadata": {"path": str(tmp_path)}}).execute()
+        assert said in second.outputs[0]["text"]

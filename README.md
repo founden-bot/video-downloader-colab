@@ -25,7 +25,7 @@ Whether one of yt-dlp's usual fixes helps on a cloud machine is [tested every Mo
 | | |
 |---|---|
 | A video its site gives to the notebook | nothing, the key is not used |
-| A video through the key | 3 credits, whatever its length (up to 3 hours and 2 GB) |
+| A video through the key | 3 credits, whatever its length (up to 12 hours and 2 GB) |
 | Its sound only | 2 credits |
 | A video that does not arrive | nothing |
 
